@@ -3,7 +3,7 @@
 #
 
 <details>
-<summary><h2>섹션 0. 강의 소개</h2></summary>
+<summary><h1>섹션 0. 강의 소개</h1></summary>
 <div>
 
 </div>
@@ -11,7 +11,7 @@
 
 
 <details>
-<summary><h2>섹션 1. 프로젝트 환경설정</h2></summary>
+<summary><h1>섹션 1. 프로젝트 환경설정</h1></summary>
 <div>
 
 </div>
@@ -19,7 +19,7 @@
 
 
 <details>
-<summary><h2>섹션 2. 스프링 웹 개발 기초</h2></summary>
+<summary><h1>섹션 2. 스프링 웹 개발 기초</h1></summary>
 <div>
 
 </div>
@@ -27,7 +27,7 @@
 
 
 <details>
-<summary><h2>섹션 3. 회원 관리 예제 - 백엔드 개발</h2></summary>
+<summary><h1>섹션 3. 회원 관리 예제 - 백엔드 개발</h1></summary>
 <div>
 
 </div>
