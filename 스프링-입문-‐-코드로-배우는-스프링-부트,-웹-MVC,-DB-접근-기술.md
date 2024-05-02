@@ -3,9 +3,60 @@
 #
 
 # 섹션 0. 강의 소개
+> 🌱 간단한 웹 애플리케이션 개발부터 시작하자
+- 스프링 프로젝트 생성 > 스프링부트로 웹 서버 실행 > 회원 도메인 개발 > 웹 MVC 개발 > DB 연동 > 테스트 케이스 작성
+
+ㅤ
+> 🌱 사용 기술
+
+<img src="https://img.shields.io/badge/Springboot-6DB33F?style=flat-square&logo=Springboot&logoColor=white"/>
+<img src="https://img.shields.io/badge/gradle-595959?style=flat-square&logo=gradle&logoColor=white"/>
+<img src="https://img.shields.io/badge/hibernate-b4a474?style=flat-square&logo=hibernate&logoColor=white"/>
+<img src="https://img.shields.io/badge/thymeleaf-2a4e1d?style=flat-square&logo=thymeleaf&logoColor=white"/>
+<img src="https://img.shields.io/badge/jpa-030303?style=flat-square&logo=jpa&logoColor=white"/>
+
+ㅤ
+> 🌱 강의 목표
+
+"스프링을 어떻게 사용해야 하는지에 초점을 맞춘다"
+
+- 실무에서 사용하는 기술 위주 (+ 최신 개발 트렌드)
+- 코드로 스프링 전반 이해하기
+
+ㅤ
+
 
 # 섹션 1. 프로젝트 환경설정
+## 1-1. 프로젝트 생성
+> Springboot Starter
 
+- https://start.spring.io
+- Maven & Gradle : 필요한 라이브러리를 불러오고 빌드하는 라이프 사이클을 관리해주는 도구 (최근에는 Gradle을 주로 사용)
+- Group : 일반적으로 기업 도메인명
+- Artifact : 프로젝트명, build가 나올 때의 결과물
+
+ㅤ
+> Dependencies
+
+- Spring Web : 웹 개발에 필요한 dependency
+- thymeleaf : html을 만들어주는 템플릿 엔진
+
+ㅤ
+> Directory & Files
+
+- java : 실제 java 소스코드가 들어가는 폴더
+- test : 테스트 코드가 들어가는 폴더
+- resources : java 소스코드를 제외한 xml이나 properties, html 파일 등이 들어가는 폴더
+- build.gradle : springboot, java 등의 버전 설정, 'mavenCentral'이라는 공개 사이트에서 라이브러리를 불러오고 dependency 관리
+- gradlew : 
+
+ㅤ
+> Springboot Application
+
+- @SpringBootApplication 어노테이션에 의해 애플리케이션 실행
+- Tomcat : Springboot에 내장되어 있는 웹 서버
+
+ㅤ
 # 섹션 2. 스프링 웹 개발 기초
 
 # 섹션 3. 회원 관리 예제 - 백엔드 개발
