@@ -109,7 +109,7 @@
 ```
 
 ㅤ
-> Thymeleaf 템플릿 엔진의 동작 환경
+> Thymeleaf 템플릿 엔진의 동작 원리
 - 웹 브라우저에서 localhost:8080/hello를 요청한다
 - Tomcat 서버가 요청을 받는다
 - Spring Container 내부의 helloController에게 요청을 전달한다
@@ -141,6 +141,29 @@ TIP. spring-boot-devtools 라이브러리를 추가하면 서버 재시작 없�
     
 ㅤ
 # 섹션 2. 스프링 웹 개발 기초
+Springboot docs -> https://docs.spring.io/spring-boot/docs/2.3.1.RELEASE/reference/html/spring-boot-features.html
 
+ㅤ
+## 2-1. 정적 컨텐츠
+- 정적인 콘텐츠를 그대로 웹 브라우저에게 전달하는 것
+- main > resources > static에 위치한 html 파일은 url을 통해 그대로 반환된다 (ex. localhost:8080/static-file.html)
+
+> 정적 콘텐츠의 동작 원리
+- 웹 브라우저에서 localhost:8080/static-file.html을 요청한다
+- Tomcat 서버가 요청을 받는다
+- Spring Container 내부에서 연관된 Controller를 탐색한다
+- 매핑이 되는 컨트롤러가 없다면 resources > static > static-file.html을 찾는다
+- static-file.html을 반환한다
+
+ㅤ
+## 2-2. MVC와 템플릿 엔진
+- MVC : 동적 컨텐츠를 제공하기 위해 Model, View, Controller를 활용하는 것
+- 템플릿 엔진 : 서버 프로그래밍을 통해 동적 컨텐츠를 제공하는 엔진(JSP, PHP 등)
+
+ㅤ
+## 2-3. API
+- JSON 포맷으로 클라이언트에게 데이터를 전달하는 것
+
+ㅤ
 # 섹션 3. 회원 관리 예제 - 백엔드 개발
 
