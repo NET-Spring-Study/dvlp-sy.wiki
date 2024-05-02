@@ -57,6 +57,34 @@
 - Tomcat : Springboot에 내장되어 있는 웹 서버
 
 ㅤ
+## 1-2. 라이브러리 살펴보기
+
+> External Libraries
+
+"내가 불러오지 않은 라이브러리들이 몇 십 MB나 있다?"
+- 웹 애플리케이션 개발에 있어 기본적으로 필요한 라이브러리
+- Maven이나 Gradle과 같은 빌드 툴은 의존관계를 관리해준다 (ex. springweb이 의존하는 다른 라이브러리들을 알아서 불러온다)
+- 라이브러리간의 의존 관계 : gradle > dependencies에서 확인
+
+ㅤ
+> Spring-boot-starter
+- jakarta.annotation:jakarta.annotation-api
+- org.springframework.boot:spring-boot-autoconfigure
+- org.springframework.boot:spring-boot-dependencies
+- org.springframework.boot:spring-boot-logging
+    - slf4j : 인터페이스
+    - logback : 실제 로그를 어떤 구현체로 출력할 것인가
+- org.springframework:spring-core
+
+ㅤ
+> Spring-boot-starter-test
+
+- junit : 단위 테스트를 위한 프레임워크
+- mockito : mock 객체에 관한 라이브러리
+- assertj : 테스트 코드 작성을 편하게 도와주는 라이브러리
+- spring-test : Spring과 통합해서 테스트할 수 있게 도와주는 라이브러리
+
+ㅤ
 # 섹션 2. 스프링 웹 개발 기초
 
 # 섹션 3. 회원 관리 예제 - 백엔드 개발
