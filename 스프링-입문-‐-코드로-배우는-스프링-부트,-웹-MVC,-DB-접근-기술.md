@@ -126,6 +126,19 @@ TIP. spring-boot-devtools 라이브러리를 추가하면 서버 재시작 없�
         developmentOnly 'org.springframework.boot:spring-boot-devtools'
     }
     ```
+
+ㅤ
+## 1-4. 빌드하고 실행하기
+> 빌드하기
+- gradlew 파일이 있는 디렉토리로 cd 명령어 실행
+- 터미널에서 ```./gradlew build``` 입력
+- 잘 안 되는 경우 build 폴더 자체를 삭제하고 다시 빌드하는 명령어 ```./gradlew clean build``` 입력
+- build > libs에 들어가면 .jar 파일이 만들어져 있다
+
+ㅤ
+> 실행하기
+- 터미널에서 ```java -jar {name}.jar``` 입력
+    
 ㅤ
 # 섹션 2. 스프링 웹 개발 기초
 
