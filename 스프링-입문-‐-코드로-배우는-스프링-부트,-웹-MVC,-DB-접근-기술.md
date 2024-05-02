@@ -85,6 +85,48 @@
 - spring-test : Spring과 통합해서 테스트할 수 있게 도와주는 라이브러리
 
 ㅤ
+## 1-3. View 환경설정
+> Welcome Page 생성
+- main > resources > static > index.html 생성
+- static page ... 사전에 만들어진 파일을 웹 브라우저에 넘겨주기만 한다
+- Template Engine : Static Page의 모양을 변화시킬 수 있는 엔진 (thymeleaf, freemarker, mustache 등)
+
+ㅤ
+> Controller 생성
+
+- main > controller 패키지 생성 > Controller.java 클래스 생성
+- @Controller : 컨트롤러 생성에 필요한 어노테이션
+
+ㅤ
+> Welcome Page에 thymeleaf 문법 추가하기
+- main > resources > templates > hello.html
+``` html
+<html xmlns:th="http://www.thymeleaf.org">
+```
+- p 태그 속 th:text에 위치한 ${data}가 Controller.java의 attributeValue로 치환된다
+``` html
+<p th:text="'안녕하세요. ' + ${data}">안녕하세요. 손님</p>
+```
+
+ㅤ
+> Thymeleaf 템플릿 엔진의 동작 환경
+- 웹 브라우저에서 localhost:8080/hello를 요청한다
+- Tomcat 서버가 요청을 받는다
+- Spring Container 내부의 helloController에게 요청을 전달한다
+- Spring이 Model을 만들어서 Controller에 넣어준다
+- 해당 Model에 attribute를 추가한다
+- return "hello"는 resources>template에 존재하는 hello.html을 렌더링한다 (Controller에서 return 값으로 문자를 반환하면 viewResolver가 viewName에 해당하는 화면을 찾아서 처리해준다)
+- 화면에 나오는 동적인 값은 Model의 키 값이다
+
+
+TIP. spring-boot-devtools 라이브러리를 추가하면 서버 재시작 없이 view 파일 변경 가능
+- build.gradle에 dependency 추가
+    ```gradle
+    dependency {
+        developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    }
+    ```
+ㅤ
 # 섹션 2. 스프링 웹 개발 기초
 
 # 섹션 3. 회원 관리 예제 - 백엔드 개발
