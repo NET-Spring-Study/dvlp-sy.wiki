@@ -157,12 +157,39 @@ Springboot docs -> https://docs.spring.io/spring-boot/docs/2.3.1.RELEASE/referen
 
 ㅤ
 ## 2-2. MVC와 템플릿 엔진
-- MVC : 동적 컨텐츠를 제공하기 위해 Model, View, Controller를 활용하는 것
-- 템플릿 엔진 : 서버 프로그래밍을 통해 동적 컨텐츠를 제공하는 엔진(JSP, PHP 등)
+> MVC
+
+: 동적 컨텐츠를 제공하기 위해 Model, View, Controller를 활용하는 것
+- Model : 필요한 정보들을 담아 View에 전달
+- View : UI와 관련된 일을 수행
+- Controller : 내부에서 비즈니스 로직 처리
+
+ㅤ
+> 템플릿 엔진
+
+: 서버 프로그래밍을 통해 동적 컨텐츠를 제공하는 엔진(JSP, PHP 등)
+
+ㅤ
+> 동적 콘텐츠의 동작 원리
+- 웹 브라우저에서 localhost:8080/hello-mvc?name=spring을 요청한다
+- Tomcat 서버가 요청을 받는다
+- Spring Container 내부의 Controller에게 요청을 전달한다
+- Controller가 전달받은 정보를 토대로 Model에 attribute를 추가한다
+- return "name"는 resources>template에 존재하는 name.html을 렌더링한다 (Controller에서 return 값으로 문자를 반환하면 viewResolver가 viewName에 해당하는 view를 찾아서 템플릿을 연결해준다)
+- 화면에 나오는 동적인 값은 Model의 키 값이다
 
 ㅤ
 ## 2-3. API
 - JSON 포맷으로 클라이언트에게 데이터를 전달하는 것
+- JSON : 데이터를 주고받기 위한 목적으로 사용하는 { key : value } 구조
+
+> API의 동작 원리
+- 웹 브라우저에서 localhost:8080/hello-api를 요청한다
+- Tomcat 서버가 요청을 받는다
+- Spring Container 내부의 Controller에게 요청을 전달한다
+- @ResponseBody 어노테이션을 확인하면 viewResolver가 수행되지 않고 httpMessageConverter가 동작한다 (데이터가 단순 문자라면 StringConverter가, 객체라면 JsonConverter가 동작한다)
+- httpMessageConverter는 JSON 형태로 객체를 변환하여 요청한 웹 브라우저에 전달한다 (Spring에서 객체 처리는 기본적으로 MappingJackson2HttpMessageConverter 라이브러리를 통해 이루어진다)
+
 
 ㅤ
 # 섹션 3. 회원 관리 예제 - 백엔드 개발
