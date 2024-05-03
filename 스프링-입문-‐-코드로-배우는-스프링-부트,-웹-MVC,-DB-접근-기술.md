@@ -94,7 +94,7 @@
 ㅤ
 > Controller 생성
 
-- main > controller 패키지 생성 > Controller.java 클래스 생성
+- net.springstudy > controller 패키지 생성 > Controller.java 클래스 생성
 - @Controller : 컨트롤러 생성에 필요한 어노테이션
 
 ㅤ
@@ -140,6 +140,8 @@ TIP. spring-boot-devtools 라이브러리를 추가하면 서버 재시작 없�
 - 터미널에서 ```java -jar {name}.jar``` 입력
     
 ㅤ
+---
+
 # 섹션 2. 스프링 웹 개발 기초
 Springboot docs -> https://docs.spring.io/spring-boot/docs/2.3.1.RELEASE/reference/html/spring-boot-features.html
 
