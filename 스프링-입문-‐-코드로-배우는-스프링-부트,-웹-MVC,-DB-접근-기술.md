@@ -275,7 +275,7 @@ Springboot docs -> https://docs.spring.io/spring-boot/docs/2.3.1.RELEASE/referen
 - 테스트하고자 하는 클래스에서 command + shift + T > Create New Test 
 
 ㅤ
-> JUnit을 통한 서비스 테스트 방법
+> JUnit을 활용한 서비스 테스트 방법
 
 |given|when|then|
 |-----|----|----|
