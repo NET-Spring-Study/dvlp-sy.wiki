@@ -190,7 +190,100 @@ Springboot docs -> https://docs.spring.io/spring-boot/docs/2.3.1.RELEASE/referen
 - @ResponseBody 어노테이션을 확인하면 viewResolver가 수행되지 않고 httpMessageConverter가 동작한다 (데이터가 단순 문자라면 StringConverter가, 객체라면 JsonConverter가 동작한다)
 - httpMessageConverter는 JSON 형태로 객체를 변환하여 요청한 웹 브라우저에 전달한다 (Spring에서 객체 처리는 기본적으로 MappingJackson2HttpMessageConverter 라이브러리를 통해 이루어진다)
 
-
 ㅤ
+---
+
 # 섹션 3. 회원 관리 예제 - 백엔드 개발
 
+## 3-1. 비즈니스 요구사항 정리
+> 예제의 요구사항
+1. 데이터 : 회원 ID, 이름 (이름이나 ID가 중복되는 회원은 없다)
+2. 기능 : 회원 등록, 회원 조회
+3. 데이터 저장소가 선정되지 않음
+
+ㅤ
+> 일반적인 웹 애플리케이션의 계층 구조
+
+|컨트롤러|서비스|리포지토리|도메인
+|-----|-----|-------|-----|
+|웹 MVC의 컨트롤러 역할|핵심 비즈니스 로직|데이터베이스에 접근하고 도메인 객체를 DB에 저장하고 관리|비즈니스 도메인 객체|
+
+- 컨트롤러가 서비스와 도메인을 사용
+- 서비스가 리포지토리와 도메인을 사용
+- 리포지토리가 도메인을 사용하며 DB에 접근
+
+⚠️ 데이터 저장소가 선정되지 않았으므로 리포지토리는 인터페이스로 설계 -> 추후 rdb, nosql 등 구체적인 기술을 선정하면 바꿀 수 있다 (우선은 Memory 기반으로 실체화)
+
+ㅤ
+## 3-2. 회원 도메인과 리포지토리 만들기
+> 회원 도메인 생성
+
+- net.springstudy > domain 패키지 생성 > Member 클래스 생성
+- 멤버변수 : Long id, String name
+- 메서드 : getter, setter
+
+ㅤ
+> 회원 리포지토리 생성
+
+- net.springstudy > repository 패키지 생성 > MemberRepository 인터페이스 생성
+- 메서드 : save, findById, findByName, findAll
+
+ㅤ
+> 구현체 생성 (회원 리포지토리의 실체화)
+
+- net.springstudy > repository > MemoryMemberRepository implements MemberRepository
+- option+Enter를 치면 오버라이드 해야 하는 메서드 불러오기 가능
+- 멤버변수 : store, sequence
+    - 리포지토리 내부에서 데이터를 저장할 수 있는 static Map 객체 "store" 생성 (공유되는 객체인 경우 concurrent hash map을 사용하는 것이 좋다)
+    - id 값을 지정하기 위해 Long 타입의 sequence 변수 생성
+- 구현 메서드 : save, findById, findByName, findAll
+
+ㅤ
+## 3-3. 회원 리포지토리 테스트 케이스 작성
+> 코드를 통해 코드 검증하기
+
+- main이나 컨트롤러를 통한 테스트는 준비하고 실행하는 데 오랜 시간 소요 & 반복 실행 어려움 & 여러 테스트를 한꺼번에 실행하기 어려움
+- 개발한 기능을 실행해서 테스트
+- 테스트는 서로 의존 관계 없이 설계되어야 함 (하나의 테스트가 끝날 때마다 리포지토리를 깔끔하게 지우기 위해 @AfterEach 어노테이션과 함께 afterEach 함수를 구현해야 함)
+- TDD : 테스트 코드를 먼저 작성하고 주어진 틀에 맞게 개발을 하는 것
+
+ㅤ
+> JUnit을 활용한 리포지토리 테스트 방법
+
+- test > java > net.springstudy > repository 패키지 생성 > MemoryMemberRepositoryTest 생성 (구현체의 로직 테스트)
+- public, private과 같은 접근자 필요없음 (다른 클래스에서 가져다 쓸 게 아니기 때문)
+- MemberRepository를 내부에서 관리하고 @Test 어노테이션과 함께 각 메서드를 검증하는 테스트 코드 작성
+    - Assertions.assertEquals(expected, actual) : 예측값과 실제값을 비교하는 코드
+    - Assertions.assertThat(expected).isEqualTo(actual)도 동일한 의미 -> static import 하는 경우 assertThat(expected).isEqualTo(actual)만 치면 돼서 편리함 
+- 테스트를 실행했을 때 제대로 동작하지 않은 경우 빨간불이 뜸 (초록불이면 통과)
+
+ㅤ
+## 3-4. 회원 서비스 개발
+> 회원 서비스 생성
+
+- net.springstudy > service 패키지 생성 > MemberService 클래스 생성
+- 서비스를 구현하기 위해 내부에 memberRepository 객체 추가
+- 멤버변수 : memberRepository
+- 메서드 : join(회원가입), findMembers(전체 회원 조회), findOne(아이디별 회원 조회)
+
+ㅤ
+## 3-5. 회원 서비스 테스트
+> 테스트 단축키
+
+- 테스트하고자 하는 클래스에서 command + shift + T > Create New Test 
+
+ㅤ
+> JUnit을 활용한 서비스 테스트 방법
+
+|given|when|then|
+|-----|----|----|
+|어떤 상황이 주어지면|무언가를 실행했을 때|이런 결과가 나와야 한다|
+
+- test > java > net.springstudy > service > MemberServiceTest
+- MemberService를 내부에서 관리하고 @Test 어노테이션과 함께 각 메서드를 검증하는 테스트 코드 작성
+    - Assertions.assertThrows(Exception.class, () -> { when }) : { when }일 때 Exception이 발생하는지 확인하는 코드(발생하면 통과)
+- @BeforeEach를 사용하여 의존성 주입 등의 전처리 가능
+
+ㅤ
+---
+# 4-1. 
