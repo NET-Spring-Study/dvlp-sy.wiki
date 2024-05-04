@@ -194,7 +194,8 @@ Springboot docs -> https://docs.spring.io/spring-boot/docs/2.3.1.RELEASE/referen
 - httpMessageConverter는 JSON 형태로 객체를 변환하여 요청한 웹 브라우저에 전달한다 (Spring에서 객체 처리는 기본적으로 MappingJackson2HttpMessageConverter 라이브러리를 통해 이루어진다)
 
 ㅤ
----
+***
+
 
 # 섹션 3. 회원 관리 예제 - 백엔드 개발
 
@@ -288,7 +289,7 @@ Springboot docs -> https://docs.spring.io/spring-boot/docs/2.3.1.RELEASE/referen
 - @BeforeEach를 사용하여 의존성 주입 등의 전처리 가능
 
 ㅤ
----
+***
 # 섹션 4. 스프링 빈과 의존관계
 ## 4-1. 컴포넌트 스캔과 자동 의존관계 설정
 
@@ -376,7 +377,7 @@ public class SpringConfig
 ```
 
 ㅤ
----
+***
 # 5. 회원 관리 예제 - 웹 MVC 개발
 ## 5-1. 회원 웹 기능 - 홈 화면 추가
 - HomeController 추가
@@ -397,7 +398,7 @@ public class SpringConfig
 - github 코드 참조
 
 ㅤ
----
+***
 # 6. 스프링 DB 접근 기술
 ## 6-1. H2 데이터베이스 설치
 > 설치 및 실행 방법
@@ -602,7 +603,7 @@ public class SpringDataJpaMemberRepository extends JpaRepository<Member, Long>, 
     ```
 
 ㅤ
----
+***
 # 7. AOP
 Aspect Oriented Programming
 
