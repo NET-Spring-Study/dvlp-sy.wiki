@@ -595,10 +595,54 @@ public class SpringDataJpaMemberRepository extends JpaRepository<Member, Long>, 
         {
             this.memberRepository = memberRepository;
         }
-        
+
         ...
     }
     ```
 
 ㅤ
 ---
+# 7. AOP
+Aspect Oriented Programming
+
+## 7-1. AOP가 필요한 상황
+> 공통 관심 사항 vs 핵심 관심 사항
+- 공통 관심 사항 : 여러 객체에게 공통적으로 적용되는 기능 (시간 측정, 로깅 등)
+- 핵심 관심 사항 : 애플리케이션의 주요 로직 (회원관리, 주문처리 등)
+
+ㅤ
+> 둘을 분리하지 않을 때의 문제점
+- 유지보수가 어렵다
+- 공통 관심 사항을 변경하는 경우 모든 로직을 찾아가면서 변경해야 한다
+
+ㅤ
+## 7-2. AOP 적용
+> Spring AOP 동작 방식
+- 스프링 컨테이너 내부에서 Controller, Service, Repository 등과 별개로 공통 로직이 존재한다
+- 희망하는 스프링 빈에 공통 관심 사항을 적용한다
+- AOP를 적용한 후 : 컨테이너에 스프링 빈을 등록할 때 Proxy를 생성하고, Proxy가 작업을 마치면 joinPoint.proceed()를 통해 실제 스프링 빈을 호출한다
+
+ㅤ
+> 시간 측정 AOP 예제
+```java
+@Component
+@Aspect
+public class TimeTraceAop
+{
+    @Around("execution(* hello.hellospring..*(..))")
+    public Object execute(ProceedingJoinPoint joinPoint) throws Throwable {
+        long start = System.currentTimeMillis();
+        System.out.println("START: " + joinPoint.toString());
+        try {
+            return joinPoint.proceed();
+        } finally {
+            long finish = System.currentTimeMillis();
+            long timeMs = finish - start;
+            System.out.println("END: " + joinPoint.toString()+ " " + timeMs + "ms");
+        }
+    }
+}
+```
+- execution()에서 AOP 적용 범위 지정
+
+ㅤ
