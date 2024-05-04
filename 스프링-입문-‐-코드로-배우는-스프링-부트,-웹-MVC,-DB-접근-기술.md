@@ -288,4 +288,110 @@ Springboot docs -> https://docs.spring.io/spring-boot/docs/2.3.1.RELEASE/referen
 
 ㅤ
 ---
-# 4-1. 
+# 섹션 4. 스프링 빈과 의존관계
+## 4-1. 컴포넌트 스캔과 자동 의존관계 설정
+
+> Controller의 역할
+
+- 멤버 서비스를 통해 데이터를 조회한다 = 멤버 컨트롤러가 멤버 서비스를 의존한다
+- 이때 Controller는 스프링 빈에 등록되어 있는 Service 객체를 의존한다
+- @Controller 어노테이션을 통해 멤버 컨트롤러 객체를 생성하여 Spring에 넣어두고 Spring이 관리하게 한다 (스프링 컨테이너에서 스프링 빈이 관리되는 형태)
+
+ㅤ
+> 의존성 주입(DI)의 3가지 형태
+
+: 의존성 주입이란? 객체간의 의존관계를 외부에서 관리하는 것
+- 생성자 주입 : 생성자를 통해 의존성을 주입하는 방식(권장)
+    ```java
+    private final MemberRepository memberRepository;
+
+    public MemberService(MemberRepository memberRepository)
+    {
+        this.memberRepository = memberRepository;
+    }
+    ```
+- 필드 주입 : 필드에 직접 의존성을 주입하는 방식
+    ```java
+    @Autowired
+    private MemberService memberService;
+    ```
+- Setter 주입 : Setter 함수에 의존성을 주입하는 방식 (Setter 함수가 public이므로 멤버 서비스가 함부로 노출)
+    ```java
+    @Autowired
+    public void setMemberService(MemberService memberService)
+    {
+        this.memberService = memberService;
+    }
+    ```
+✓ @Autowired : Spring이 연관된 객체를 Spring 컨테이너에서 찾아 넣어주는 어노테이션
+
+ㅤ
+> 스프링 빈을 등록하는 2가지 방법
+
+|"Controller는 스프링 빈에 있는 서비스 객체를 넣어준다고 했는데, Serivce 객체를 어떻게 스프링 빈에 등록해야 하지??"|
+|---|
+- 컴포넌트 스캔과 자동 의존관계 설정
+- 자바 코드로 직접 스프링 빈 등록하기
+
+⚠️ Spring은 기본으로 '싱글톤 등록'한다. 같은 스프링 빈이면 모두 같은 인스턴스다.
+
+ㅤ
+> 컴포넌트 스캔의 원리
+- @Component : 스프링 빈에 객체를 자동으로 등록하는 어노테이션
+- @Service, @Repository, @Repository는 @Container를 포함하므로 해당 어노테이션을 사용하면 스프링 빈에 자동 등록된다
+- 따라서 스프링 빈으로 등록하고자 하는 객체 앞에 어노테이션을 붙이면 끝
+    ```java
+    @Service
+    public class MemberService { ... }
+    ```
+    ```java
+    @Repository
+    public class MemoryMemberRepository implements MemberRepository { ... }
+    ```
+⚠️ 컴포넌트 스캔의 범위는 기본적으로 Application class가 속한 패키지의 하위에 있는 객체로 한정한다
+
+ㅤ
+## 4-2. 자바 코드로 직접 스프링 빈 등록하기
+|@Service, @Repository, @Autowired 어노테이션을 사용하지 않고 스프링 빈 등록|
+|---|
+- Application class와 같은 레벨에 SpringConfig 클래스 생성
+
+```java
+@Configuration
+public class SpringConfig
+{
+    @Bean
+    public MemberService memberService()
+    {
+        return new MemberService(memberRepository());
+    }
+
+    @Bean
+    public MemberRepository memberRepository()
+    {
+        return new MemoryMemberRepository();
+    }
+}
+```
+
+ㅤ
+---
+# 5. 회원 관리 예제 - 웹 MVC 개발
+## 5-1. 회원 웹 기능 - 홈 화면 추가
+- HomeController 추가
+- 회원 관리용 홈 화면 HTML 추가
+- github 코드 참조
+
+ㅤ
+## 5-2. 회원 웹 기능 - 등록
+- MemberController 추가 (createForm-(GET), create-(POST))
+- 회원 등록 폼 HTML 추가
+- 데이터를 전달 받을 폼 객체 추가
+- github 코드 참조
+
+ㅤ
+## 5-3. 회원 웹 기능 - 조회
+- MemberController에 조회 기능 추가
+- 회원 리스트를 보여주는 HTML 추가
+- github 코드 참조
+ㅤ
