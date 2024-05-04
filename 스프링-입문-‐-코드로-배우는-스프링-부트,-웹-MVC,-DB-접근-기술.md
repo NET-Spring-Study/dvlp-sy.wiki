@@ -140,7 +140,8 @@ TIP. spring-boot-devtools 라이브러리를 추가하면 서버 재시작 없�
 - 터미널에서 ```java -jar {name}.jar``` 입력
     
 ㅤ
----
+***
+
 
 # 섹션 2. 스프링 웹 개발 기초
 Springboot docs -> https://docs.spring.io/spring-boot/docs/2.3.1.RELEASE/reference/html/spring-boot-features.html
