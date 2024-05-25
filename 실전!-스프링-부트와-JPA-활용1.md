@@ -377,7 +377,7 @@ List<Orders> orders = new ArrayList<>();
 - EntityManager를 통해 관리
 
 - 엔티티의 생명 주기
-    ![persistence-context](/Image/persistence-context.png)
+    ![persistence-context](./Image/persistence-context.png)
     - New(비영속) : 엔티티 객체를 생성했지만 영속성 컨텍스트에 저장되지 않음
         ```java
         Member member = new Member();
