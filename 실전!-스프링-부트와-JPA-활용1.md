@@ -483,18 +483,19 @@ public void addStock(Long quantity) {
 ㅤ
 ## 6-5. 주문 검색 기능 개발
 > JPQL join문 예제
-    ```java
-    public List<Order> findAll(OrderSearch orderSearch) {
-        // Order 그리고 Order와 연관된 Member을 조인
-        return em.createQuery("select o from Order o join o.member m"
-        + " where o.status = :status"
-        + " and m.name like :name", Order.class)
-        .setParameter("status", orderSearch.getOrderStatus())
-        .setParameter("name", orderSearch.getMemberName())
-        .setMaxResults(1000) // 불러올 결과의 최대 개수
-        .getResultList();
-    }
-    ```
+
+```java
+public List<Order> findAll(OrderSearch orderSearch) {
+    // Order 그리고 Order와 연관된 Member을 조인
+    return em.createQuery("select o from Order o join o.member m"
+    + " where o.status = :status"
+    + " and m.name like :name", Order.class)
+    .setParameter("status", orderSearch.getOrderStatus())
+    .setParameter("name", orderSearch.getMemberName())
+    .setMaxResults(1000) // 불러올 결과의 최대 개수
+    .getResultList();
+}
+```
 
 ㅤ
 > 예제를 동적으로 만드는 방법 1 - JPQL
