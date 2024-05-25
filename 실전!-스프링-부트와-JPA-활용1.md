@@ -363,3 +363,214 @@ List<Orders> orders = new ArrayList<>();
 ㅤ
 > 패키지 구조
 - domain, exception, repository, service, web
+
+ㅤ
+# 섹션 4. 회원 도메인 개발
+## 4-1. 회원 리포지토리 개발
+- github 코드 참조
+> ORM
+- 쿼리 없이 객체를 DB에 편하게 저장하고 접근하는 기술 (ex. JPA : JPQL을 통해 쿼리문을 자동으로 생성하여 CRUD 연산을 간편하게 하는 기능 제공)
+- 엔티티 클래스 객체 안에 포함된 정보를 테이블에 저장한다
+> 영속성 컨텍스트
+- 엔티티를 영구 저장하는 환경
+- 애플리케이션과 DB 사이에서 객체를 보관하는 가상의 데이터베이스
+- EntityManager를 통해 관리
+
+- 엔티티의 생명 주기
+    ![persistence-context](/Image/persistence-context.png)
+    - New(비영속) : 엔티티 객체를 생성했지만 영속성 컨텍스트에 저장되지 않음
+        ```java
+        Member member = new Member();
+        ```
+    - Managed(영속) : 엔티티 매니저를 통해 영속성 컨텍스트에 저장한 상태
+        ```java
+        em.persist(member);
+        ```
+    - Detached(준영속) : 영속성 컨텍스트가 관리하던 엔티티를 더 이상 관리하지 않을 때 준영속 상태로 변경할 수 있다
+        
+        ```java
+        em.detach(member);
+        em.clear(); // 영속성 컨테스트를 비워 존재하던 엔티티를 준영속 상태로 변경
+        em.close(); // 영속성 컨텍스트를 종료하여 존재하던 엔티티를 준영속 상태로 변경
+        ```
+    - Remove(삭제) : 엔티티를 영속성 컨텍스트와 데이터베이스에서 삭제
+        
+        ```java
+        em.remove()
+        ```
+- 영속성 컨텍스트의 장점
+    - 1차 캐시 : 영속성 컨텍스트의 엔티티를 저장하는 캐시 (key : 식별자 값, value : Entity 인스턴스) → 데이터베이스에 접근하지 않아도 1차적으로 영속 엔티티 반환 가능
+        
+        ```java
+        Member member = em.find(Member.class, "member1")
+        ```
+    - 동일성 보장 : 두 인스턴스의 동일성(==, isSameAs)
+        
+        ```java
+        Member member1 = Member member = em.find(Member.class, "member1")
+        Member member2 = Member member = em.find(Member.class, "member1")
+        System.out.println(member1 == member2); // true
+        ```   
+    - 쓰기 지연 : 쿼리 전송 → commit → DB 반영, EntityManager는 트랜잭션을 commit 하기 전까지 쿼리를 모아두었다가 commit 할 때 DB에 전송한다
+    - 변경 감지 : 트랜잭션을 커밋할 때 flush가 호출되면 엔티티와 스냅샷을 비교하여 변경 확인
+
+ㅤ
+> JPQL
+- SQL : 테이블 대상으로 쿼리 생성
+- JPQL : 엔티티 대상으로 쿼리 생성
+
+ㅤ
+## 4-2. 회원 서비스 개발
+- github 코드 참조
+> @Transactional
+
+- 트랜잭션을 시작한 후 메서드가 정상적으로 종료되면 트랜잭션 commit, 예외가 발생하면 트랜잭션 rollback 수행 -> DB 데이터 일관성 유지
+
+- Spring은 테스트 메서드를 트랜잭션 안에서 실행 (cf. @Transactional을 사용하면 예외가 발생하지 않더라도 트랜잭션 rollback이 수행된다)
+- readOnly = true : 데이터의 변경이 없는 읽기 전용 메서드에서 적용되어 성능 향상 (영속성 컨텍스트의 flush가 발생하지 않기 때문)
+
+ㅤ
+## 4-3. 회원 기능 테스트
+- github 코드 참조
+> Trouble Shooting
+- JUnit5부터 @RunWith(SpringRunner.class)를 사용하지 않아도 된다
+- @RunWith 대신 @ExtendWith을 사용해야 하는데 @SpringBootTest를 사용하면 자동으로 해결된다
+
+ㅤ
+# 섹션 5. 상품 도메인 개발
+## 5-1. 상품 엔티티 개발
+- github 코드 참조
+> 도메인 주도 설계
+- 엔티티 자체에서 해결할 수 있는 로직을 엔티티 내부에 비즈니스 로직으로 추가하는 것
+- 객체 지향적인 방식
+```java
+// Item 클래스는 stockQuantity 멤버변수를 가지고 있다
+// addStock은 파라미터로 넘어온 수만큼 재고를 늘린다
+// addStock은 상품 주문이 취소되었을 때 사용한다
+// 즉 addStock은 OrdersService > Orders.cancel() > OrdersItem.cancel()에서 item.addStock()의 형태로 사용된다
+
+public void addStock(Long quantity) {
+    this.stockQuantity += quantity;
+}
+```
+
+ㅤ
+## 5-2. 상품 리포지토리 개발
+- github 코드 참조
+
+ㅤ
+## 5-3. 상품 서비스 개발
+- github 코드 참조
+
+ㅤ
+# 섹션 6.
+## 6-1. 주문, 주문상품 엔티티 개발
+- github 코드 참조
+
+ㅤ
+## 6-2. 주문 리포지토리 개발
+- github 코드 참조
+
+ㅤ
+## 6-3. 주문 서비스 개발
+- github 코드 참조
+
+ㅤ
+## 6-4. 주문 기능 테스트
+- github 코드 참조
+
+ㅤ
+## 6-5. 주문 검색 기능 개발
+> JPQL join문 예제
+    ```java
+    public List<Order> findAll(OrderSearch orderSearch) {
+        // Order 그리고 Order와 연관된 Member을 조인
+        return em.createQuery("select o from Order o join o.member m"
+        + " where o.status = :status"
+        + " and m.name like :name", Order.class)
+        .setParameter("status", orderSearch.getOrderStatus())
+        .setParameter("name", orderSearch.getMemberName())
+        .setMaxResults(1000) // 불러올 결과의 최대 개수
+        .getResultList();
+    }
+    ```
+
+ㅤ
+> 예제를 동적으로 만드는 방법 1 - JPQL
+- 추천하지 않는 방법
+```java
+// 조건에 따라 쿼리문 작성
+// 주문 상태 검색
+if (orderSearch.getOrderStatus() != null) {
+    if (isFirstCondition) {
+        jpql += "where";
+        isFirstCondition = false;
+    } else {
+        jpql += " and";
+    }
+    jpql += " o.status = :status";
+}
+
+// 회원 이름 검색
+if (StringUtils.hasText(orderSearch.getMemberName())) {
+        if (isFirstCondition) {
+            jpql += " where";
+            isFirstCondition = false;
+        } else {
+            jpql += " and";
+}
+        jpql += " m.name like :name";
+    }
+
+TypedQuery<Order> query = em.createQuery(jpql, Order.class)
+    .setMaxResults(1000);
+
+// 파라미터 바인딩도 동적으로...
+if (orderSearch.getOrderStatus() != null) {
+        query = query.setParameter("status", orderSearch.getOrderStatus());
+    }
+    if (StringUtils.hasText(orderSearch.getMemberName())) {
+            query = query.setParameter("name", orderSearch.getMemberName());
+    }
+
+    return query.getResultList();
+```
+
+ㅤ
+> 예제를 동적으로 만드는 방법 2 - JPA Criteria
+- 동적 쿼리 빌드를 위해 JPA가 제공하는 표준
+- JPQL을 자바 코드로 작성할 수 있게 도와주는 기능
+- 추천하지 않는 방법 (유지보수 극악...)
+```java
+CriteriaBuilder cb = em.geteCriteriaBuilder();
+CriteriaQuery<Order> cq = cb.createQuery(Order.class); // 응답 타입
+
+Root<Order> o = cq.from(Order.class);
+Join<Object, Object> m = o.join("member", JoinType.INNER); // 조인
+
+List<Predicate> criteria = new ArrayList<>();
+
+// 주문 상태 검색
+if (orderSesarch.getOrderStatus() != null) {
+    cb.equal(o.get("status"), orderSearch.getOrderStatus());
+    criteria.add(status);
+}
+
+// 회원 이름 검색
+if (StringUtils.hasText(orderSearch.getMemberName())) {
+         Predicate name =
+                 cb.like(m.<String>get("name"), "%" + orderSearch.getMemberName()
+ + "%");
+         criteria.add(name);
+}
+
+cq.where(cb.and(criteria.toArray(new Predicate[criteria.size()])));
+    cq.where(cb.and(criteria.toArray(new Predicate[criteria.size()])));
+TypedQuery<Order> query = em.createQuery(cq).setMaxResults(1000); //최대 1000 건
+     return query.getResultList();
+```
+
+ㅤ
+> 해결책
+- Query DSL
+- 동적 쿼리를 자바 코드로 생성할 수 있게 해주는 강력한 기술
