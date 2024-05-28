@@ -692,3 +692,16 @@ TypedQuery<Order> query = em.createQuery(cq).setMaxResults(1000); //최대 1000 
 - github 코드 참조
 
 ㅤ
+> Trouble Shooting
+- html 복사 붙여넣기 하다가 경로 안 바꿔서 삽질...
+- T(jpabook.jpashop.domain.OrderStatus).values()에서 내부 경로는 파일 디렉토리에 맞게 수정
+```html
+<div class="form-group mx-sm-1 mb-2">
+    <select th:field="*{orderStatus}" class="form-control"> <option value="">주문상태</option>
+        <option th:each="status : ${T(jpabook.jpashop.domain.OrderStatus).values()}"
+            th:value="${status}"
+            th:text="${status}">option
+        </option>
+    </select>
+</div>
+```
