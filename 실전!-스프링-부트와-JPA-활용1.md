@@ -576,3 +576,119 @@ TypedQuery<Order> query = em.createQuery(cq).setMaxResults(1000); //최대 1000 
 > 해결책
 - Query DSL
 - 동적 쿼리를 자바 코드로 생성할 수 있게 해주는 강력한 기술
+
+ㅤ
+# 섹션 7. 웹 계층 개발
+## 7-1. 홈 화면과 레이아웃
+- github 코드 참조
+
+ㅤ
+## 7-2. 회원 등록
+- github 코드 참조
+
+ㅤ
+## 7-3. 회원 목록 조회
+- github 코드 참조
+
+ㅤ
+## 7-4. 상품 등록
+- github 코드 참조
+
+ㅤ
+## 7-5. 상품 목록
+- github 코드 참조
+
+ㅤ
+## 7-6. 상품 수정
+- github 코드 참조
+
+ㅤ
+## 7-7. 변경 감지와 병합(merge)
+> Dirty Checking (변경 감지)
+- flush 시점에 JPA 엔티티를 변경하는 매커니즘
+- 트랜잭션이 commit 되면 JPA는 변경본에 대해 업데이트 쿼리를 자동 생성하여 DB에 반영
+    ```java
+    this.setStatus(OrderStatus.CANCEL);
+    ```
+    - 우리는 객체의 변수 값을 변경한 적은 있지만 entity manager를 통해 직접 merge 한 적이 없다
+    - JPA가 알아서 commit 시점에 db 업데이트를 날린다
+
+ㅤ
+> Review - 영속성 컨텍스트
+
+![persistence-context](./Image/persistence-context.png)
+
+- New(비영속) : 엔티티 객체를 생성했지만 영속성 컨텍스트에 저장되지 않음
+    ```java
+    Member member = new Member();
+    ```
+- Managed(영속) : 엔티티 매니저를 통해 영속성 컨텍스트에 저장한 상태
+    ```java
+    em.persist(member);
+    ```
+- Detached(준영속) : 영속성 컨텍스트가 관리하던 엔티티를 더 이상 관리하지 않을 때 준영속 상태로 변경할 수 있다
+    
+    ```java
+    em.detach(member);
+    em.clear(); // 영속성 컨테스트를 비워 존재하던 엔티티를 준영속 상태로 변경
+    em.close(); // 영속성 컨텍스트를 종료하여 존재하던 엔티티를 준영속 상태로 변경
+    ```
+- Remove(삭제) : 엔티티를 영속성 컨텍스트와 데이터베이스에서 삭제
+    
+    ```java
+    em.remove()
+    ```
+
+ㅤ
+> 준영속 엔티티
+- 이미 한 번 JPA에 들어간 적이 있는(영속성 컨텍스트에서 관리한 적이 있는) 객체
+- DB에 한 번 들어갔다 와서 식별자가 존재하는 엔티티
+- 영속성 컨텍스트가 더 이상 관리하지 않는 엔티티
+- 예시
+    ```java
+    /* updateItem */
+    Book book = new Book();
+    book.setId(form.getId()); // 이미 식별자가 존재하는 엔티티
+    book.setName(form.getName());
+    book.setPrice(form.getPrice());
+    ```
+- 준영속 엔티티는 JPA가 관리하지 않기 때문에 아무리 변수 값을 변경해도 DB에 업데이트가 되지 않는다
+
+ㅤ
+> 준영속 엔티티를 수정하는 방법
+- Dirty Checking 활용
+    ```java
+    @Transactional
+    void update(Item itemParam) {
+        Item findItem = em.find(Item.class, itemParam.getId());
+        findItem.setPrice(itemParam.getPrice());
+    }
+    ```
+    - 준영속 엔티티를 생성하지 않고 실제 DB에 존재하는 영속 상태 엔티티를 불러온다
+    - 영속 엔티티에 대해 setter 함수를 사용한다
+
+- merge 활용
+    ```java
+    @Transactional
+    void update(Item itemParam) {
+        Item mergeItem = em.merge(itemParam);
+    }
+    ```
+    - 준영속 상태의 엔티티를 영속 상태로 변경한다
+    - merge(member)를 호출하면 member를 영속성 컨텍스트에서 찾는다 (만약 준영속 엔티티라면 영속성 컨텍스트에서 관리되지 않을 것)
+    - 영속성 컨텍스트에 member가 없다면 DB에서 가지고 온다 (그 객체를 mergeMember라고 가정)
+    - DB에서 가져온 영속 상태 객체 mergeMember에 값 채우기(set)가 이루어진다
+    - merge(member)의 반환값은 mergeMember다
+    - member는 영속성 컨텍스트로 변하지 않는다
+
+⚠️ merge 주의사항 : 모든 필드를 교체한다. 병합 시 값이 없으면 null로 업데이트한다. 선택적인 필드 업데이트가 필요한 경우 변경 감지가 더 효과적일 수 있다. 따라서 merge보다는 변경 감지를 사용하는 게 안전하다.
+
+ㅤ
+## 7-8. 상품 주문
+- github 코드 참조
+
+ㅤ
+## 7-9. 주문 목록 검색, 취소
+- github 코드 참조
+
+ㅤ
